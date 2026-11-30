@@ -1,0 +1,23 @@
+class Solution {
+    public int smallestDivisor(int[] nums, int threshold) {
+        int left = 1;
+        int right = 0;
+        for(int i = 0;i<nums.length;i++){
+            right = Math.max(right,nums[i]);
+        }
+        while(left <= right){
+            int mid = left + (right - left) / 2;
+            long ans = 0;
+            for(int t : nums){
+                ans +=  Math.ceil((double) t / mid);
+                //ans += (t + mid - 1) / mid; (a+b-1)/b
+            }
+            if(threshold >= ans){         
+                right = mid - 1;
+            }else{
+               left = mid + 1;
+            }
+        }
+        return left;
+    }
+}
