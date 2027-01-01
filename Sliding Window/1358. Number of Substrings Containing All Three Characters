@@ -1,0 +1,38 @@
+class Solution {
+    public int numberOfSubstrings(String s) {
+        int left = 0;
+        int acount  = 0;
+         int bcount  = 0;
+          int ccount  = 0;
+          int count = 0;
+        for(int right = 0;right<s.length();right++){
+            if(s.charAt(right) == 'a' ){
+                acount++;
+            }
+            if(s.charAt(right) == 'b' ){
+                bcount++;
+            }
+            if(s.charAt(right) == 'c' ){
+                ccount++;
+            }
+         while(acount > 0 && bcount > 0 && ccount > 0 ){
+            count += s.length() - right;
+            if(s.charAt(left) == 'a' ){
+                acount--;
+            }
+            if(s.charAt(left) == 'b' ){
+                bcount--;
+            }
+            if(s.charAt(left) == 'c' ){
+                ccount--;
+            }
+            left++;
+         }
+         
+        }
+        return count;
+    }
+}
+
+// right - left + 1	 => Count valid starting positions
+// s.length() - right	=> Count valid ending positions
